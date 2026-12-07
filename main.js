@@ -101,6 +101,26 @@
     });
   }
 
+  // 4b. Native <dialog> lightbox for gallery screenshots
+  const lightbox = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lb-img');
+  const lbCap = document.getElementById('lb-cap');
+  if (lightbox && lbImg && lbCap) {
+    document.querySelectorAll('.g-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const img = btn.querySelector('img');
+        lbImg.src = btn.dataset.full || (img ? img.src : '');
+        lbImg.alt = img ? img.alt : '';
+        lbCap.textContent = btn.dataset.cap || '';
+        lightbox.showModal();
+      });
+    });
+    // Fallback backdrop click dismiss for browsers without closedby="any"
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) lightbox.close();
+    });
+  }
+
   // 5. Subtle multi-depth winter snow canvas
   const canvas = document.getElementById('snow');
   const toggleBtn = document.getElementById('snow-toggle');

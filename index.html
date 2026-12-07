@@ -124,7 +124,30 @@
               >
               <div class="frame-chip" aria-hidden="true">WIP &middot; TONY KART OTK / X30 SENIOR</div>
             </div>
-            <figcaption>Kartodromo Valencia &mdash; early lighting &amp; physics build</figcaption>
+            <figcaption>Kartodromo Valencia &mdash; chase view in Play mode</figcaption>
+          </figure>
+        </div>
+
+        <div class="gallery" aria-label="Additional development screenshots">
+          <figure class="g-item rv">
+            <button type="button" class="g-btn" data-full="shot-grid.jpg" data-cap="On the grid — Tony Kart OTK chassis on the Valencia start/finish line">
+              <img src="shot-grid.jpg" alt="Close-up of the Tony Kart OTK on the checkered start/finish grid" width="1120" height="630" loading="lazy">
+            </button>
+            <figcaption><strong>On the grid</strong> &middot; Start/finish line</figcaption>
+          </figure>
+
+          <figure class="g-item rv d1">
+            <button type="button" class="g-btn" data-full="shot-sunset.jpg" data-cap="Golden hour — warm sunset horizon over the Valencia circuit">
+              <img src="shot-sunset.jpg" alt="Golden-orange sunset sky over the Valencia karting circuit" width="1280" height="720" loading="lazy">
+            </button>
+            <figcaption><strong>Golden hour</strong> &middot; Valencia horizon</figcaption>
+          </figure>
+
+          <figure class="g-item rv d2">
+            <button type="button" class="g-btn" data-full="shot-glare.jpg" data-cap="Sun glare &amp; occlusion — dynamic lens flare peeking over the paddock buildings">
+              <img src="shot-glare.jpg" alt="Warm sun glare and lens flare occlusion behind the Valencia paddock buildings" width="1280" height="720" loading="lazy">
+            </button>
+            <figcaption><strong>Sun glare</strong> &middot; Dynamic occlusion</figcaption>
           </figure>
         </div>
 
@@ -237,5 +260,13 @@
       <span>PC &middot; Steam &middot; Sim &amp; Controller</span>
     </div>
   </footer>
+
+  <dialog id="lightbox" class="lightbox" closedby="any" aria-label="Screenshot preview">
+    <form method="dialog" class="lb-bar">
+      <span id="lb-cap" class="lb-cap"></span>
+      <button type="submit" class="lb-close" aria-label="Close preview">&times; Close</button>
+    </form>
+    <img id="lb-img" src="" alt="" width="1280" height="720">
+  </dialog>
 </body>
 </html>

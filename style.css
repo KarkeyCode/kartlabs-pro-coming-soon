@@ -607,6 +607,115 @@ button {
   color: var(--mute);
 }
 
+/* Additional screenshots strip */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 28px;
+  perspective: 1100px;
+}
+
+.g-item {
+  margin: 0;
+}
+
+.g-btn {
+  appearance: none;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--surface);
+  cursor: zoom-in;
+  transition: transform 0.35s var(--ease), border-color 0.25s ease, box-shadow 0.35s var(--ease);
+}
+
+.g-btn:hover {
+  transform: translateY(-6px) rotateX(4deg);
+  border-color: var(--line-strong);
+  box-shadow: 0 24px 48px -20px rgba(0, 0, 0, 0.75);
+}
+
+.g-btn img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  transition: transform 0.5s var(--ease);
+}
+
+.g-btn:hover img {
+  transform: scale(1.04);
+}
+
+.g-item figcaption {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--mute);
+}
+
+.g-item figcaption strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Native dialog lightbox */
+.lightbox {
+  margin: auto;
+  padding: 16px;
+  max-width: min(94vw, 1180px);
+  width: 100%;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  border-radius: 18px;
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.85);
+}
+
+.lightbox::backdrop {
+  background: rgba(8, 7, 6, 0.82);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.lb-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.lb-cap {
+  font-size: 13.5px;
+  color: var(--soft);
+}
+
+.lb-close {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  border-radius: 99px;
+  padding: 5px 13px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.lb-close:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.lightbox img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
 /* Stats row */
 .stats {
   display: grid;
@@ -824,7 +933,8 @@ button {
   }
 
   .cards,
-  .split {
+  .split,
+  .gallery {
     grid-template-columns: 1fr;
   }
 
