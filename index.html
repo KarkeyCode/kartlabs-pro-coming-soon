@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>KartLabs Pro — Still in Development</title>
   <meta name="description" content="KartLabs Pro is a go-kart simulator still in development. Coming to Steam soon with sim rig and controller compatibility.">
-  <meta name="theme-color" content="#b82b24">
+  <meta name="theme-color" content="#0c0b0a">
 
   <!-- Discord / OpenGraph embed metadata -->
   <meta property="og:type" content="website">
@@ -18,112 +18,224 @@
   <meta name="twitter:description" content="Still in development — coming to Steam soon with sim wheel &amp; controller compatibility.">
   <meta name="twitter:image" content="https://karkeycode.github.io/kartlabs-pro-coming-soon/screenshot.jpg">
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..800,0..100;1,9..144,300..700,0..100&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="style.css">
   <script src="main.js" defer></script>
 </head>
 <body>
-  <div id="progress" aria-hidden="true"></div>
   <canvas id="snow" class="snow" aria-hidden="true"></canvas>
 
-  <div class="page">
-    <header class="topbar">
-      <span class="wordmark">KartLabs Pro</span>
-      <div class="topbar-meta">
-        <span class="status-note">Winter build &middot; Steam soon</span>
-        <button type="button" id="snow-toggle" class="snow-toggle" aria-pressed="true">Snow: on</button>
-      </div>
-    </header>
+  <!-- Floating glass pill nav with embedded progress hairline -->
+  <nav class="nav" id="nav" aria-label="Primary">
+    <a href="#top" class="brand">
+      <i aria-hidden="true">KL</i>
+      <span>KartLabs Pro</span>
+    </a>
+    <ul>
+      <li><a href="#garage">Garage</a></li>
+      <li><a href="#inputs">Controls</a></li>
+      <li><a href="#physics">Physics</a></li>
+      <li><a href="#steam">Steam</a></li>
+    </ul>
+    <button type="button" id="snow-toggle" class="snow-btn" aria-pressed="true" title="Toggle snow">&#10052; Snow</button>
+    <div class="prog" aria-hidden="true"><i id="progress"></i></div>
+  </nav>
 
-    <main>
-      <section class="intro" aria-labelledby="page-title">
-        <p class="kicker">Still in development</p>
-        <h1 id="page-title">KartLabs Pro</h1>
-        <p class="lead">
-          A go-kart simulator built around real chassis flex, tyre grip, and weight transfer.
-          Coming to Steam soon with sim rig and controller compatibility.
-        </p>
-        <p class="notice">
-          <strong>Build status:</strong> Early work in progress. You probably landed here from Discord Rich Presence while I&rsquo;m testing a build.
-        </p>
-      </section>
+  <!-- Side RPM Scroll Gauge -->
+  <aside class="gauge" aria-hidden="true">
+    <span class="z" id="gauge-zone">IDLE</span>
+    <span class="d" id="gauge-rpm">2,800</span>
+    <span class="u">RPM</span>
+    <div class="t">
+      <i id="gauge-fill"></i>
+      <b id="gauge-dot"></b>
+    </div>
+  </aside>
 
-      <div class="stage-wrap">
-        <figure class="shot" id="hero-shot">
-          <div class="shot-card">
-            <img
-              src="screenshot.jpg"
-              alt="Early in-game view from behind the KartLabs Pro go-kart on the Valencia circuit at late afternoon"
-              width="1280"
-              height="720"
-              fetchpriority="high"
-            >
+  <main id="top">
+    <!-- Full-viewport editorial hero -->
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <div class="bg" style="background-image: url('screenshot.jpg')" aria-hidden="true"></div>
+      <div class="shade" aria-hidden="true"></div>
+
+      <a href="#steam" class="race-plate" aria-label="Still in development, coming to Steam soon">
+        <b>X30</b>
+        <span>STEAM<br>SOON</span>
+      </a>
+
+      <span class="credit-v" aria-hidden="true">VALENCIA CIRCUIT &middot; WINTER BUILD</span>
+
+      <div class="wrap">
+        <p class="hero-kicker fade-up">&#10052; Still in development &middot; Coming to Steam soon</p>
+        <h1 class="display" id="hero-title">
+          <span class="w"><span>KartLabs</span></span>
+          <span class="w"><span>Pro</span></span>
+        </h1>
+
+        <div class="hero-row fade-up">
+          <p>
+            A grounded go-kart simulator built around real chassis flex, tyre grip, and weight transfer &mdash;
+            made for both sim rigs and controllers.
+          </p>
+          <div class="cta">
+            <a href="#garage" class="btn w">See the build &darr;</a>
+            <a href="#inputs" class="btn o">Sim &amp; Controller</a>
           </div>
-          <figcaption>Work-in-progress Unity build &mdash; X30 Senior kart at Kartodromo Valencia.</figcaption>
-        </figure>
+        </div>
       </div>
+    </section>
 
-      <div class="columns">
-        <section class="panel" aria-labelledby="compat-heading">
-          <h2 id="compat-heading">Compatibility &amp; release</h2>
-          <dl class="specs">
-            <div class="spec-row">
-              <dt>Status</dt>
-              <dd>Still in development</dd>
-            </div>
-            <div class="spec-row">
-              <dt>Release</dt>
-              <dd>Coming to Steam soon (PC)</dd>
-            </div>
-            <div class="spec-row">
-              <dt>Sim rigs</dt>
-              <dd>Wheel &amp; pedal compatibility</dd>
-            </div>
-            <div class="spec-row">
-              <dt>Controllers</dt>
-              <dd>DualSense, Xbox &amp; standard gamepads</dd>
-            </div>
-            <div class="spec-row">
-              <dt>Keyboard</dt>
-              <dd>Supported</dd>
-            </div>
-          </dl>
-        </section>
-
-        <section class="panel" aria-labelledby="focus-heading">
-          <h2 id="focus-heading">What I&rsquo;m working on</h2>
-          <ul class="notes">
-            <li>IAME X30 Senior single-axle physics (up to 16,000 RPM)</li>
-            <li>Frame flex and weight transfer instead of arcade suspension</li>
-            <li>Per-wheel surface grip across tarmac, kerbs, gravel, and grass</li>
-            <li>Tyre dirt contamination that clears over time back on tarmac</li>
-            <li>Driver tuck/lean for straight-line speed at the cost of steering angle</li>
-          </ul>
-        </section>
+    <!-- Scroll-reactive editorial marquee -->
+    <div class="marquee" aria-hidden="true">
+      <div class="mq-track" id="mq-track">
+        <span>Still in development<i></i></span>
+        <span>Coming to Steam soon<i></i></span>
+        <span>Sim rig ready<i></i></span>
+        <span>Controller support<i></i></span>
+        <span>Still in development<i></i></span>
+        <span>Coming to Steam soon<i></i></span>
+        <span>Sim rig ready<i></i></span>
+        <span>Controller support<i></i></span>
       </div>
+    </div>
 
-      <section class="panel controls-strip" aria-labelledby="inputs-heading">
-        <h2 id="inputs-heading">Supported inputs</h2>
-        <div class="input-list">
-          <article class="input-item">
-            <h3>Sim wheel &amp; pedals</h3>
-            <p>Direct steering ratio, progressive throttle &amp; brake, built for cockpit rigs.</p>
+    <!-- 01 · In the garage (3D perspective showcase) -->
+    <section class="sec" id="garage" aria-labelledby="garage-title">
+      <div class="wrap">
+        <span class="kicker rv"><b>01</b> In the garage</span>
+        <h2 class="display h2 rv d1">Built for feel, <em>not</em> arcade assists.</h2>
+        <p class="lead rv d2">
+          Early Unity build in active development. If you clicked over from Discord Rich Presence,
+          a live test session is probably running right now.
+        </p>
+
+        <div class="stage-3d" id="stage-3d">
+          <figure class="frame-3d">
+            <div class="frame-inner">
+              <img
+                src="screenshot.jpg"
+                alt="Early in-game view behind the KartLabs Pro X30 Senior kart on the Valencia circuit"
+                width="1280"
+                height="720"
+                fetchpriority="high"
+              >
+              <div class="frame-chip" aria-hidden="true">WIP &middot; TONY KART OTK / X30 SENIOR</div>
+            </div>
+            <figcaption>Kartodromo Valencia &mdash; early lighting &amp; physics build</figcaption>
+          </figure>
+        </div>
+
+        <div class="stats rv">
+          <div class="stat">
+            <b class="display">16k</b>
+            <span>Max RPM &middot; IAME X30</span>
+          </div>
+          <div class="stat">
+            <b class="display">128</b>
+            <span>km/h top speed (tucked)</span>
+          </div>
+          <div class="stat">
+            <b class="display">100<em>Hz</em></b>
+            <span>Fixed physics step</span>
+          </div>
+          <div class="stat">
+            <b class="display">4</b>
+            <span>Surface grip compounds</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 · Compatibility (3D hover cards) -->
+    <section class="sec" id="inputs" aria-labelledby="inputs-title">
+      <div class="wrap">
+        <span class="kicker rv"><b>02</b> Compatibility</span>
+        <h2 class="display h2 rv d1">Rig or pad, <em>your</em> choice.</h2>
+        <p class="lead rv d2">
+          Tuned from the ground up for full wheel &amp; pedal rigs as well as DualSense, Xbox, and standard controllers.
+        </p>
+
+        <div class="cards">
+          <article class="card rv">
+            <span class="card-num">01</span>
+            <h3 class="display">Sim <em>Rigs</em></h3>
+            <p>Direct steering ratio, progressive throttle &amp; brake, and clean pedal modulation for cockpit setups.</p>
+            <span class="pill">Wheel &amp; Pedals</span>
           </article>
-          <article class="input-item">
-            <h3>Controller</h3>
-            <p>Tuned steering sensitivity with analog triggers and L1/LB driver tuck.</p>
+
+          <article class="card rv d1">
+            <span class="card-num">02</span>
+            <h3 class="display">Controllers</h3>
+            <p>Speed-sensitive steering, analog trigger control, and L1/LB driver tuck for DualSense &amp; Xbox pads.</p>
+            <span class="pill">Gamepad Ready</span>
           </article>
-          <article class="input-item">
-            <h3>Keyboard</h3>
-            <p>Playable out of the box with WASD / arrows and Shift to tuck.</p>
+
+          <article class="card rv d2">
+            <span class="card-num">03</span>
+            <h3 class="display">Keyboard</h3>
+            <p>Playable out of the box with WASD / arrow keys and Shift to tuck down the straight.</p>
+            <span class="pill">Plug &amp; Play</span>
           </article>
         </div>
-      </section>
-    </main>
+      </div>
+    </section>
 
-    <footer class="foot">
-      <p>KartLabs Pro &mdash; independent project, still in development. Steam page link will go here once it&rsquo;s live.</p>
-      <p class="holiday-note">Happy holidays from the garage &middot; &#10052;</p>
-    </footer>
-  </div>
+    <!-- 03 · Physics -->
+    <section class="sec" id="physics" aria-labelledby="physics-title">
+      <div class="wrap split">
+        <div>
+          <span class="kicker rv"><b>03</b> Physics</span>
+          <h2 class="display h2 rv d1">No suspension. <em>Just</em> flex.</h2>
+          <p class="lead rv d2">
+            Real go-karts rely on tubular frame flex and weight transfer to turn. Every corner loads the outside rear and scrubs speed if you overdrive the front.
+          </p>
+        </div>
+
+        <ul class="plist rv d1">
+          <li>
+            <strong>Chassis flex &amp; weight transfer</strong>
+            <span>Two-layer frame roll, pitch, and torsion under cornering load.</span>
+          </li>
+          <li>
+            <strong>Per-wheel surface &amp; tyre dirt</strong>
+            <span>Tarmac, kerbs, gravel, and grass each grip differently &mdash; grass stays on your tyres until it scrubs clean.</span>
+          </li>
+          <li>
+            <strong>Driver tuck / lean</strong>
+            <span>Tuck down the straight for lower drag and higher top speed, trading away steering lock.</span>
+          </li>
+          <li>
+            <strong>Sampled X30 audio</strong>
+            <span>Multi-band engine loops, brake squeal, wind, and tyre scrub gated on real slip angle.</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 04 · Steam / Holiday closing -->
+    <section class="sec closing" id="steam" aria-labelledby="steam-title">
+      <div class="wrap">
+        <div class="closing-card rv">
+          <span class="kicker"><b>&#10052;</b> Winter Dev Build</span>
+          <h2 class="display h2" id="steam-title">Coming to <em>Steam</em> soon.</h2>
+          <p class="lead">
+            Still in solo development. Sim wheel &amp; controller compatible on PC.
+            The Steam store page will be linked right here as soon as it goes live.
+          </p>
+          <p class="holiday-sign">Happy holidays from the garage.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <span>KartLabs Pro &mdash; Still in development</span>
+      <span>PC &middot; Steam &middot; Sim &amp; Controller</span>
+    </div>
+  </footer>
 </body>
 </html>

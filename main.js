@@ -2,58 +2,106 @@
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const finePointer = matchMedia('(pointer: fine)').matches;
 
-  // 1. Subtle 3D pointer tilt on the hero screenshot (desktop pointers only)
-  const shot = document.getElementById('hero-shot');
-  const shotCard = shot ? shot.querySelector('.shot-card') : null;
-  if (shot && shotCard && finePointer && !reducedMotion) {
-    shot.addEventListener('pointermove', (e) => {
-      const rect = shotCard.getBoundingClientRect();
-      const x = (e.clientX - rect.left) / rect.width - 0.5;
-      const y = (e.clientY - rect.top) / rect.height - 0.5;
-      shotCard.style.setProperty('--rx', `${(-y * 7).toFixed(2)}deg`);
-      shotCard.style.setProperty('--ry', `${(x * 7).toFixed(2)}deg`);
-    });
-    shot.addEventListener('pointerleave', () => {
-      shotCard.style.setProperty('--rx', '0deg');
-      shotCard.style.setProperty('--ry', '0deg');
-    });
+  // 1. Hero entrance trigger
+  const hero = document.getElementById('hero');
+  if (hero) {
+    requestAnimationFrame(() => hero.classList.add('go'));
   }
 
-  // 2. Scroll progress fallback for browsers without native CSS scroll()
-  if (!CSS.supports('animation-timeline', 'scroll()') && !reducedMotion) {
-    const bar = document.getElementById('progress');
-    if (bar) {
-      const updateBar = () => {
-        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-        const pct = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
-        bar.style.transform = `scaleX(${pct})`;
-      };
-      window.addEventListener('scroll', updateBar, { passive: true });
-      updateBar();
+  // 2. Scroll-linked nav solid state, RPM gauge, marquee motion & progress fallback
+  const nav = document.getElementById('nav');
+  const progress = document.getElementById('progress');
+  const nativeScrollTimeline = CSS.supports('animation-timeline', 'scroll()');
+  const gaugeRpm = document.getElementById('gauge-rpm');
+  const gaugeZone = document.getElementById('gauge-zone');
+  const gaugeFill = document.getElementById('gauge-fill');
+  const gaugeDot = document.getElementById('gauge-dot');
+  const mqTrack = document.getElementById('mq-track');
+
+  const zones = [
+    [0.2, 'IDLE'],
+    [0.5, 'MID-RANGE'],
+    [0.82, 'FULL TUCK'],
+    [1.01, 'REDLINE']
+  ];
+
+  let mqOffset = 0;
+
+  function onScroll() {
+    const y = window.scrollY;
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const pct = Math.min(1, Math.max(0, y / maxScroll));
+
+    if (nav) nav.classList.toggle('solid', y > 40);
+    if (progress && !nativeScrollTimeline) {
+      progress.style.transform = `scaleX(${pct})`;
+    }
+
+    if (gaugeRpm && gaugeFill && gaugeDot && gaugeZone) {
+      const rpm = Math.round(2800 + pct * (16000 - 2800));
+      gaugeRpm.textContent = rpm.toLocaleString();
+      gaugeFill.style.height = `${(pct * 100).toFixed(1)}%`;
+      gaugeDot.style.top = `${(pct * 100).toFixed(1)}%`;
+      const found = zones.find(([limit]) => pct <= limit);
+      if (found) gaugeZone.textContent = found[1];
+    }
+
+    if (mqTrack && !reducedMotion) {
+      mqOffset = -(y * 0.25) % (mqTrack.scrollWidth / 2 || 1000);
+      mqTrack.style.transform = `translate3d(${mqOffset.toFixed(1)}px, 0, 0)`;
     }
   }
 
-  // 3. Minimalist 3D scroll reveal fallback when native view() is unsupported
-  if (!CSS.supports('(animation-timeline: view()) and (animation-range: entry)') && !reducedMotion) {
-    const panels = document.querySelectorAll('.panel');
-    panels.forEach((el) => {
-      el.style.opacity = '0';
-      el.style.transform = 'perspective(1000px) translateY(28px) rotateX(8deg)';
-      el.style.transition = 'transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease';
-    });
-    const io = new IntersectionObserver((entries) => {
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // 3. Active nav link + 3D reveal observer
+  const reveals = document.querySelectorAll('.rv');
+  if (reducedMotion) {
+    reveals.forEach((el) => el.classList.add('in'));
+  } else {
+    const rvObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
-          entry.target.style.opacity = '1';
-          entry.target.style.transform = 'perspective(1000px) translateY(0) rotateX(0deg)';
-          io.unobserve(entry.target);
+          entry.target.classList.add('in');
+          rvObserver.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12 });
-    panels.forEach((el) => io.observe(el));
+    }, { threshold: 0.14 });
+    reveals.forEach((el) => rvObserver.observe(el));
   }
 
-  // 4. Subtle, minimalist winter snow with gentle scroll-speed parallax
+  const navLinks = Array.from(document.querySelectorAll('.nav ul a'));
+  const sections = navLinks.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  if (sections.length) {
+    const secObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          navLinks.forEach((a) => a.classList.toggle('on', a.getAttribute('href') === `#${entry.target.id}`));
+        }
+      });
+    }, { rootMargin: '-40% 0px -45% 0px' });
+    sections.forEach((s) => secObserver.observe(s));
+  }
+
+  // 4. Tactile 3D pointer tilt on showcase frame
+  const stage = document.getElementById('stage-3d');
+  const frameInner = stage ? stage.querySelector('.frame-inner') : null;
+  if (stage && frameInner && finePointer && !reducedMotion) {
+    stage.addEventListener('pointermove', (e) => {
+      const rect = frameInner.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      frameInner.style.setProperty('--rx', `${(-y * 8).toFixed(2)}deg`);
+      frameInner.style.setProperty('--ry', `${(x * 8).toFixed(2)}deg`);
+    });
+    stage.addEventListener('pointerleave', () => {
+      frameInner.style.setProperty('--rx', '0deg');
+      frameInner.style.setProperty('--ry', '0deg');
+    });
+  }
+
+  // 5. Subtle multi-depth winter snow canvas
   const canvas = document.getElementById('snow');
   const toggleBtn = document.getElementById('snow-toggle');
   if (!canvas || reducedMotion) return;
@@ -65,18 +113,22 @@
   let rafId = 0;
   let width = 0;
   let height = 0;
-  let lastScrollY = window.scrollY;
-  let scrollBoost = 0;
+  let lastY = window.scrollY;
+  let scrollVel = 0;
 
-  const flakes = Array.from({ length: 38 }, () => ({
-    x: Math.random(),
-    y: Math.random(),
-    r: 0.9 + Math.random() * 1.6,
-    speed: 0.18 + Math.random() * 0.42,
-    drift: (Math.random() - 0.5) * 0.25,
-    phase: Math.random() * Math.PI * 2,
-    depth: 0.4 + Math.random() * 0.8
-  }));
+  const flakes = Array.from({ length: 48 }, () => {
+    const depth = 0.35 + Math.random() * 0.9;
+    return {
+      x: Math.random(),
+      y: Math.random(),
+      r: 0.7 + depth * 1.4,
+      alpha: 0.14 + depth * 0.34,
+      speed: 0.2 + depth * 0.48,
+      drift: (Math.random() - 0.5) * 0.2,
+      phase: Math.random() * Math.PI * 2,
+      depth
+    };
+  });
 
   function resize() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -89,28 +141,24 @@
 
   window.addEventListener('resize', resize, { passive: true });
   window.addEventListener('scroll', () => {
-    const delta = window.scrollY - lastScrollY;
-    lastScrollY = window.scrollY;
-    scrollBoost = Math.max(-8, Math.min(8, scrollBoost + delta * 0.08));
+    const delta = window.scrollY - lastY;
+    lastY = window.scrollY;
+    scrollVel = Math.max(-10, Math.min(10, scrollVel + delta * 0.08));
   }, { passive: true });
-
-  function getSnowColor() {
-    return getComputedStyle(document.documentElement).getPropertyValue('--snow-color').trim() || 'rgba(150,160,170,0.35)';
-  }
 
   function tick() {
     if (!enabled) return;
     ctx.clearRect(0, 0, width, height);
-    ctx.fillStyle = getSnowColor();
-    scrollBoost *= 0.92;
+    scrollVel *= 0.91;
 
     for (const f of flakes) {
-      f.phase += 0.012;
-      const py = f.y * height + f.speed - scrollBoost * f.depth * 0.35;
+      f.phase += 0.011;
+      const py = f.y * height + f.speed - scrollVel * f.depth * 0.38;
       const px = f.x * width + Math.sin(f.phase) * 0.35 + f.drift;
       f.y = ((py % height) + height) % height / height;
       f.x = ((px % width) + width) % width / width;
 
+      ctx.fillStyle = `rgba(245, 241, 232, ${f.alpha.toFixed(2)})`;
       ctx.beginPath();
       ctx.arc(f.x * width, f.y * height, f.r, 0, Math.PI * 2);
       ctx.fill();
@@ -122,7 +170,6 @@
     toggleBtn.addEventListener('click', () => {
       enabled = !enabled;
       toggleBtn.setAttribute('aria-pressed', String(enabled));
-      toggleBtn.textContent = enabled ? 'Snow: on' : 'Snow: off';
       canvas.classList.toggle('is-off', !enabled);
       if (enabled) {
         rafId = requestAnimationFrame(tick);
